@@ -1,0 +1,16 @@
+ticket_id,source,log
+INC001,Linux-Prod-DB01,CRITICAL: /var/log partition is at 99% capacity. MySQL write operations failing with errno 28.
+INC002,User-Portal,"Hi IT, I forgot my Active Directory password and got locked out after 3 tries. Need reset for morning meeting."
+INC003,Core-Switch-02,BGP neighbor 10.24.1.1 down. Packet loss at 45% across Mumbai data center VLAN 20.
+INC004,VMware-ESXi-04,Warning: Virtual machine WebApp-Prod-02 has a consolidated snapshot older than 14 days consuming 120GB.
+INC005,Windows-PrintSrv,Print spooler service stopped unexpectedly on Floor 3 printer HP-LaserJet-302.
+INC006,Payment-Gateway,URGENT: Production checkout API returning HTTP 503 Service Unavailable for all customer transactions.
+INC007,Employee-Laptop-88,Outlook keeps asking for credentials repeatedly after changing my domain password yesterday.
+INC008,Firewall-Edge-01,"Alert: 15,000 failed SSH login attempts detected from external IP 185.220.101.4 in the last 5 minutes."
+INC009,HR-App-Server,Scheduled nightly backup job completed with warnings: 2 non-critical temp files skipped.
+INC010,Cloud-Storage-S3,SSL certificate for https://company.com expires in 48 hours. Auto-renewal script failed.
+INC011,VPN-Concentrator,Remote users reporting slow speeds when connecting via split-tunnel VPN profile.
+INC012,SAP-ERP-Prod,High CPU utilization (96%) sustained for 30 minutes on primary application node.
+INC013,New-Hire-Request,Please provision standard laptop and Microsoft 365 license for new analyst starting next Monday.
+INC014,SAN-Storage-Array,Hardware Fault: Drive Bay 4 predictive failure alert triggered. RAID-6 array still online.
+INC015,Internal-Wiki,Minor CSS alignment issue on the internal cafeteria menu page when viewed on mobile.

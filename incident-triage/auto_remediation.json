@@ -1,0 +1,107 @@
+[
+  {
+    "ticket_id": "INC002",
+    "source": "User-Portal",
+    "raw_log": "Hi IT, I forgot my Active Directory password and got locked out after 3 tries. Need reset for morning meeting.",
+    "category": "Access/Identity",
+    "severity": "P3",
+    "root_cause_hypothesis": "The user exceeded the maximum allowed incorrect password attempts, resulting in an automated Active Directory account lockout.",
+    "remediation_steps": [
+      "Verify user identity via established security protocols.",
+      "Reset the user password within Active Directory Users and Computers (ADUC).",
+      "Unlock the user account and advise them to test login access."
+    ],
+    "escalation_team": "ServiceDesk-L1",
+    "route": "AUTO_REMEDIATION_ANSIBLE"
+  },
+  {
+    "ticket_id": "INC005",
+    "source": "Windows-PrintSrv",
+    "raw_log": "Print spooler service stopped unexpectedly on Floor 3 printer HP-LaserJet-302.",
+    "category": "Server/OS",
+    "severity": "P3",
+    "root_cause_hypothesis": "The print spooler service crashed due to a corrupted print job or printer driver failure.",
+    "remediation_steps": [
+      "Log into the print server and check the Windows Event Viewer for spooler crash details.",
+      "Clear the print queue by deleting pending jobs in the PRINTERS folder.",
+      "Restart the Print Spooler service and verify printer connectivity."
+    ],
+    "escalation_team": "SysAdmin-Windows",
+    "route": "AUTO_REMEDIATION_ANSIBLE"
+  },
+  {
+    "ticket_id": "INC007",
+    "source": "Employee-Laptop-88",
+    "raw_log": "Outlook keeps asking for credentials repeatedly after changing my domain password yesterday.",
+    "category": "Access/Identity",
+    "severity": "P3",
+    "root_cause_hypothesis": "Cached credentials in the Windows Credential Manager are out of sync with the newly updated domain password.",
+    "remediation_steps": [
+      "Close Microsoft Outlook and all other Office applications.",
+      "Open Windows Credential Manager and remove any saved credentials associated with Microsoft Outlook or the email address.",
+      "Restart Outlook and re-enter the new domain password, ensuring 'Remember my credentials' is checked."
+    ],
+    "escalation_team": "ServiceDesk-L1",
+    "route": "AUTO_REMEDIATION_ANSIBLE"
+  },
+  {
+    "ticket_id": "INC009",
+    "source": "HR-App-Server",
+    "raw_log": "Scheduled nightly backup job completed with warnings: 2 non-critical temp files skipped.",
+    "category": "Storage",
+    "severity": "P4",
+    "root_cause_hypothesis": "The backup job successfully completed while skipping non-essential temporary files as expected by the retention policy.",
+    "remediation_steps": [
+      "Review the backup logs to confirm only expected temporary files were skipped.",
+      "Verify that the overall backup integrity check passed successfully.",
+      "Close the ticket as a standard informational alert requiring no further action."
+    ],
+    "escalation_team": "Storage-Team",
+    "route": "AUTO_REMEDIATION_ANSIBLE"
+  },
+  {
+    "ticket_id": "INC011",
+    "source": "VPN-Concentrator",
+    "raw_log": "Remote users reporting slow speeds when connecting via split-tunnel VPN profile.",
+    "category": "Network",
+    "severity": "P3",
+    "root_cause_hypothesis": "Bandwidth saturation or routing inefficiency on the VPN concentrator affecting split-tunnel client profiles.",
+    "remediation_steps": [
+      "Check current CPU, memory, and bandwidth utilization on the VPN concentrator.",
+      "Verify routing tables and split-tunnel DNS configurations for the affected client profile.",
+      "Perform packet captures or trace routes to identify potential latency bottlenecks."
+    ],
+    "escalation_team": "NetOps",
+    "route": "AUTO_REMEDIATION_ANSIBLE"
+  },
+  {
+    "ticket_id": "INC013",
+    "source": "New-Hire-Request",
+    "raw_log": "Please provision standard laptop and Microsoft 365 license for new analyst starting next Monday.",
+    "category": "Hardware",
+    "severity": "P4",
+    "root_cause_hypothesis": "This is a standard service request for new hire onboarding hardware and software provisioning.",
+    "remediation_steps": [
+      "Verify the new hire employment details and manager approval.",
+      "Provision a standard laptop configuration from inventory.",
+      "Assign a standard Microsoft 365 license and send credentials to the manager."
+    ],
+    "escalation_team": "ServiceDesk-L1",
+    "route": "AUTO_REMEDIATION_ANSIBLE"
+  },
+  {
+    "ticket_id": "INC015",
+    "source": "Internal-Wiki",
+    "raw_log": "Minor CSS alignment issue on the internal cafeteria menu page when viewed on mobile.",
+    "category": "Application",
+    "severity": "P4",
+    "root_cause_hypothesis": "A frontend stylesheet rule is causing a responsive layout discrepancy specifically on mobile viewports for the internal cafeteria page.",
+    "remediation_steps": [
+      "Inspect the affected elements using browser developer tools in mobile emulation mode.",
+      "Update the CSS media queries and flexbox/grid properties to correct the alignment.",
+      "Deploy the updated stylesheet to the internal wiki web application and verify the fix."
+    ],
+    "escalation_team": "AppSupport",
+    "route": "AUTO_REMEDIATION_ANSIBLE"
+  }
+]

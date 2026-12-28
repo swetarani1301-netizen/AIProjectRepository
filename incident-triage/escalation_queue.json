@@ -1,0 +1,122 @@
+[
+  {
+    "ticket_id": "INC001",
+    "source": "Linux-Prod-DB01",
+    "raw_log": "CRITICAL: /var/log partition is at 99% capacity. MySQL write operations failing with errno 28.",
+    "category": "Database",
+    "severity": "P1",
+    "root_cause_hypothesis": "The /var/log partition is completely full, causing MySQL write operations to fail due to lack of disk space.",
+    "remediation_steps": [
+      "Identify and truncate or rotate large log files within the /var/log directory.",
+      "Clear old MySQL binary logs or temporary files if they are contributing to the space exhaustion.",
+      "Expand the /var/log partition storage volume if necessary."
+    ],
+    "escalation_team": "DBA-Team",
+    "route": "HUMAN_ESCALATION_SERVICENOW"
+  },
+  {
+    "ticket_id": "INC003",
+    "source": "Core-Switch-02",
+    "raw_log": "BGP neighbor 10.24.1.1 down. Packet loss at 45% across Mumbai data center VLAN 20.",
+    "category": "Network",
+    "severity": "P1",
+    "root_cause_hypothesis": "The BGP peering session with neighbor 10.24.1.1 has failed, causing severe routing instability and high packet loss across VLAN 20 in the Mumbai data center.",
+    "remediation_steps": [
+      "Verify the physical link status and interface configurations on Core-Switch-02.",
+      "Check BGP neighbor status, peer state, and routing table entries using CLI commands.",
+      "Engage upstream carrier or local network engineering to inspect circuit stability and layer 2/3 connectivity."
+    ],
+    "escalation_team": "NetOps",
+    "route": "HUMAN_ESCALATION_SERVICENOW"
+  },
+  {
+    "ticket_id": "INC004",
+    "source": "VMware-ESXi-04",
+    "raw_log": "Warning: Virtual machine WebApp-Prod-02 has a consolidated snapshot older than 14 days consuming 120GB.",
+    "category": "Virtualization",
+    "severity": "P2",
+    "root_cause_hypothesis": "An outdated virtual machine snapshot has grown excessively large over 14 days, risking storage capacity exhaustion and performance degradation.",
+    "remediation_steps": [
+      "Verify available datastore capacity on the underlying storage tier.",
+      "Review snapshot dependencies and integrity for WebApp-Prod-02.",
+      "Initiate the snapshot consolidation process via the VMware vSphere Client."
+    ],
+    "escalation_team": "Virtualization-Team",
+    "route": "HUMAN_ESCALATION_SERVICENOW"
+  },
+  {
+    "ticket_id": "INC006",
+    "source": "Payment-Gateway",
+    "raw_log": "URGENT: Production checkout API returning HTTP 503 Service Unavailable for all customer transactions.",
+    "category": "Application",
+    "severity": "P1",
+    "root_cause_hypothesis": "The production checkout API service is entirely unresponsive, resulting in widespread HTTP 503 errors and impacting all customer transactions.",
+    "remediation_steps": [
+      "Check the health and status of the payment gateway application containers or servers.",
+      "Review application and load balancer error logs for recent panics, memory leaks, or upstream timeout failures.",
+      "Restart the affected API service instances and verify upstream database and payment provider connectivity."
+    ],
+    "escalation_team": "AppSupport",
+    "route": "HUMAN_ESCALATION_SERVICENOW"
+  },
+  {
+    "ticket_id": "INC008",
+    "source": "Firewall-Edge-01",
+    "raw_log": "Alert: 15,000 failed SSH login attempts detected from external IP 185.220.101.4 in the last 5 minutes.",
+    "category": "Security",
+    "severity": "P1",
+    "root_cause_hypothesis": "An external IP address is executing a brute-force SSH attack against the network edge infrastructure.",
+    "remediation_steps": [
+      "Block the offending IP address 185.220.101.4 on the edge firewall.",
+      "Verify SSH service exposure and ensure rate limiting or fail2ban is active.",
+      "Review authentication logs to confirm no successful breaches occurred during the attack window."
+    ],
+    "escalation_team": "SecOps",
+    "route": "HUMAN_ESCALATION_SERVICENOW"
+  },
+  {
+    "ticket_id": "INC010",
+    "source": "Cloud-Storage-S3",
+    "raw_log": "SSL certificate for https://company.com expires in 48 hours. Auto-renewal script failed.",
+    "category": "Security",
+    "severity": "P2",
+    "root_cause_hypothesis": "The automated SSL certificate renewal script failed, resulting in an impending certificate expiration within 48 hours.",
+    "remediation_steps": [
+      "Investigate the auto-renewal script logs to identify the point of failure.",
+      "Manually trigger the SSL certificate renewal and deployment process.",
+      "Verify the new certificate installation and check its expiration date."
+    ],
+    "escalation_team": "SecOps",
+    "route": "HUMAN_ESCALATION_SERVICENOW"
+  },
+  {
+    "ticket_id": "INC012",
+    "source": "SAP-ERP-Prod",
+    "raw_log": "High CPU utilization (96%) sustained for 30 minutes on primary application node.",
+    "category": "Application",
+    "severity": "P2",
+    "root_cause_hypothesis": "An unoptimized background process or high volume of concurrent user requests has saturated the application node CPU.",
+    "remediation_steps": [
+      "Identify the top CPU-consuming processes using top or htop on the primary application node.",
+      "Inspect the SAP system logs (SM50/SM37) for long-running or stalled jobs.",
+      "Scale up node resources or terminate runaway processes if non-critical."
+    ],
+    "escalation_team": "AppSupport",
+    "route": "HUMAN_ESCALATION_SERVICENOW"
+  },
+  {
+    "ticket_id": "INC014",
+    "source": "SAN-Storage-Array",
+    "raw_log": "Hardware Fault: Drive Bay 4 predictive failure alert triggered. RAID-6 array still online.",
+    "category": "Storage",
+    "severity": "P2",
+    "root_cause_hypothesis": "Physical drive degradation in Bay 4 has triggered a predictive failure warning on the RAID-6 storage array.",
+    "remediation_steps": [
+      "Verify array redundancy status and ensure all other member disks in the RAID-6 group are healthy.",
+      "Dispatch a replacement drive for Bay 4 to the datacenter facility.",
+      "Hot-swap the failing drive and monitor the automatic rebuild process to completion."
+    ],
+    "escalation_team": "Storage-Team",
+    "route": "HUMAN_ESCALATION_SERVICENOW"
+  }
+]
